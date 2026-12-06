@@ -369,11 +369,20 @@
   function librariesPage() {
     var libs = window.RG_LIBS || [];
     var mapEl = $('#map');
-    if (!window.L || !mapEl) { var mc = $('#map-card'); if (mc) mc.hidden = true; return; }
+    if (!mapEl) return;
+    var g = (mapEl.getAttribute('data-gmap') || '').trim();
+    var m1 = /src="([^"]+)"/.exec(g); if (m1) g = m1[1];
+    if (/^https:\/\/www\.google\.[a-z.]+\/maps\//.test(g)) {
+      mapEl.innerHTML = '<iframe src="' + esc(g) + '" title="Google map of the 10 Rent Green libraries in Paris" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+      mapEl.classList.add('gmap');
+      $('.map-note').textContent = 'Click a pin to see the library. Exact addresses are shared after you reserve.';
+      return;
+    }
+    if (!window.L) { var mc = $('#map-card'); if (mc) mc.hidden = true; return; }
     var map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 18, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
     var markers = {};
     var bounds = [];
