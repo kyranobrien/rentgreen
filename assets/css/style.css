@@ -1,4 +1,5 @@
 /* Rent Green — static site styles (palette from last year's Lovable project) */
+[hidden] { display: none !important; }
 :root {
   --bg: hsl(210 20% 98%);
   --fg: hsl(224 71% 4%);
@@ -334,3 +335,42 @@ dialog::backdrop { background: hsl(224 71% 4% / .45); }
 .hero-media img { height: auto; }
 @media (max-width: 760px) { .lp-header .btn { min-height: 40px !important; padding: 0 14px; font-size: .88rem; } }
 .map-wrap svg { max-height: 480px; }
+
+/* v2: search bars, clickable badge and trust strip */
+.search-bar { display: flex; gap: 8px; flex: 1 1 360px; }
+.hero-search { display: flex; gap: 8px; margin-top: 26px; max-width: 560px; }
+.hero-search .search, .search-bar .search { flex: 1; }
+.hero-search .search input { min-height: 52px; font-size: 1rem; box-shadow: var(--shadow); }
+.hero-search .search .icon { top: 17px; }
+a.hero-badge { text-decoration: none; color: inherit; transition: box-shadow .2s, transform .2s; }
+a.hero-badge:hover { transform: translateY(-2px); }
+a.hero-badge > .icon { color: var(--primary); margin-left: 4px; }
+.trust a { background: var(--surface); padding: 18px 20px; text-align: center; text-decoration: none; color: inherit; transition: background .15s; }
+.trust a:hover { background: var(--primary-soft); }
+@media (max-width: 860px) {
+  .hero-badge { display: flex; left: 12px; bottom: 12px; padding: 8px 12px; font-size: .8rem; }
+  .hero-badge .logo-mark { width: 26px; height: 26px; }
+}
+@media (max-width: 520px) {
+  .hero-search, .search-bar { flex-direction: column; }
+  .hero-search .btn, .search-bar .btn { width: 100%; }
+  .trust strong { font-size: 1.25rem; }
+  .trust a { padding: 14px 8px; }
+}
+
+/* v2: Leaflet map */
+.map-card { padding: 0; overflow: hidden; scroll-margin-top: 80px; }
+#map { height: 480px; background: hsl(142 30% 95%); z-index: 1; }
+.map-note { padding: 10px 16px; border-top: 1px solid var(--border); }
+.rg-marker span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; font: 700 .85rem var(--mono); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); transition: transform .15s; }
+.rg-marker:hover span, .rg-marker:focus span { transform: scale(1.12); }
+.rg-pop { font-family: var(--font); display: grid; gap: 4px; min-width: 200px; }
+.rg-pop strong { font-size: 1rem; }
+.rg-pop span { font-size: .8rem; color: var(--muted-fg); }
+.rg-pop p { margin: 4px 0 !important; font-size: .85rem; }
+.rg-pop a { color: var(--primary) !important; font-weight: 600; }
+.leaflet-popup-content-wrapper { border-radius: 12px; }
+.lib-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.lib-actions .btn { min-height: 42px; padding: 0 14px; font-size: .88rem; }
+.lib-card .btn { margin-top: 0; }
+@media (max-width: 760px) { #map { height: 380px; } }

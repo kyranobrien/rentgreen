@@ -159,23 +159,36 @@
     var q = params.get('q') || '';
     var input = $('#q'), libSel = $('#library');
     input.value = q; libSel.value = libById[lib] ? lib : 'all';
+    var STOP = ['a','an','the','for','to','in','on','at','of','and','or','with','my','me','i','need','want','some','paris','rent','rental','renting','borrow','borrowing','hire','near','nearby','cheap','best','de','le','la','les','un','une'];
+    function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function stem(w) { if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y'; if (w.length > 4 && /(ches|shes|xes)$/.test(w)) return w.slice(0, -2); if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1); return w; }
+    function words(s) { return norm(s).split(/[^a-z0-9]+/).filter(Boolean).map(stem); }
+    var cards = $all('[data-item]').map(function (c) { return { el: c, words: words(c.getAttribute('data-search')) }; });
     function apply() {
-      var term = input.value.trim().toLowerCase(), n = 0;
-      $all('.chip[data-cat]').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-cat') === cat ? 'true' : 'false'); });
-      $all('[data-item]').forEach(function (card) {
-        var ok = (cat === 'all' || card.getAttribute('data-cat') === cat) &&
-                 (libSel.value === 'all' || card.getAttribute('data-lib') === libSel.value) &&
-                 (!term || card.getAttribute('data-name').indexOf(term) !== -1);
-        card.hidden = !ok; if (ok) n++;
+      var raw = input.value.trim();
+      var terms = words(raw).filter(function (t) { return t.length > 1 && STOP.indexOf(t) === -1; });
+      var scored = cards.map(function (c) {
+        var ok = (cat === 'all' || c.el.getAttribute('data-cat') === cat) && (libSel.value === 'all' || c.el.getAttribute('data-lib') === libSel.value);
+        var score = 0;
+        if (ok && terms.length) terms.forEach(function (t) { if (c.words.some(function (w) { return w.indexOf(t) === 0; })) score++; });
+        return { c: c, ok: ok, score: score };
       });
-      $('#count').textContent = n + (n === 1 ? ' item' : ' items');
+      var best = 0; scored.forEach(function (s) { if (s.ok && s.score > best) best = s.score; });
+      var n = 0;
+      scored.forEach(function (s) {
+        var show = s.ok && (!terms.length || (best > 0 && s.score === best));
+        s.c.el.hidden = !show; if (show) n++;
+      });
+      $all('.chip[data-cat]').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-cat') === cat ? 'true' : 'false'); });
+      $('#count').textContent = n + (n === 1 ? ' item' : ' items') + (raw ? ' for \u201c' + raw + '\u201d' : '');
       $('#empty').hidden = n !== 0;
       var p = new URLSearchParams();
       if (cat !== 'all') p.set('category', cat);
       if (libSel.value !== 'all') p.set('library', libSel.value);
-      if (term) p.set('q', term);
+      if (raw) p.set('q', raw);
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
     }
+    var form = $('#search-form'); if (form) form.addEventListener('submit', function (e) { e.preventDefault(); apply(); input.blur(); });
     $all('.chip[data-cat]').forEach(function (c) { c.addEventListener('click', function () { cat = c.getAttribute('data-cat'); apply(); }); });
     input.addEventListener('input', apply); libSel.addEventListener('change', apply);
     $('#reset-filters').addEventListener('click', function () { cat = 'all'; input.value = ''; libSel.value = 'all'; apply(); });
@@ -354,15 +367,33 @@
 
   /* ---------- libraries page ---------- */
   function librariesPage() {
-    $all('.pin').forEach(function (p) {
-      function go() {
-        var card = document.getElementById('lib-' + p.getAttribute('data-lib'));
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        card.classList.add('flash'); setTimeout(function () { card.classList.remove('flash'); }, 1500);
-      }
-      p.addEventListener('click', go);
-      p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    var libs = window.RG_LIBS || [];
+    var mapEl = $('#map');
+    if (!window.L || !mapEl) { var mc = $('#map-card'); if (mc) mc.hidden = true; return; }
+    var map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 18, subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    var markers = {};
+    var bounds = [];
+    libs.forEach(function (l) {
+      var icon = L.divIcon({ className: 'rg-marker', html: '<span>' + l.items + '</span>', iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -18] });
+      var m = L.marker([l.lat, l.lng], { icon: icon, title: l.name, alt: l.name, keyboard: true }).addTo(map);
+      m.bindPopup('<div class="rg-pop"><strong>' + esc(l.name) + '</strong><span>' + esc(l.area) + ' · ' + esc(l.hours) + '</span><p>' + esc(l.desc) + '</p><a href="browse.html?library=' + l.id + '">See the ' + l.items + ' items here &rarr;</a></div>');
+      markers[l.id] = m; bounds.push([l.lat, l.lng]);
     });
+    map.fitBounds(bounds, { padding: [40, 40] });
+    $all('.show-on-map').forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', function () {
+        var m = markers[b.getAttribute('data-lib')];
+        mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        map.flyTo(m.getLatLng(), 15, { duration: 0.8 }); setTimeout(function () { m.openPopup(); }, 850);
+      });
+    });
+    var h = location.hash.replace('#lib-', '');
+    if (markers[h]) setTimeout(function () { markers[h].openPopup(); }, 300);
   }
 
   /* ---------- init ---------- */
