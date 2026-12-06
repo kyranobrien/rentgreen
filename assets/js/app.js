@@ -385,7 +385,7 @@
     var g = (window.RG_GMAP || mapEl.getAttribute('data-gmap') || '').trim();
     var m1 = /src="([^"]+)"/.exec(g); if (m1) g = m1[1];
     if (/^https:\/\/www\.google\.[a-z.]+\/maps\//.test(g)) {
-      mapEl.innerHTML = '<iframe src="' + esc(g) + '" title="Google map of the Rent Green libraries and campus corners in Paris" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+      mapEl.innerHTML = '<iframe src="' + esc(g) + '" title="Google map of the Rent Green libraries in Paris" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
       mapEl.classList.add('gmap');
       $('.map-note').textContent = 'Click a pin to see the library. Exact addresses are shared after you reserve.';
       return;
@@ -401,7 +401,7 @@
     libs.forEach(function (l) {
       var icon = L.divIcon({ className: 'rg-marker' + (l.campus ? ' campus' : ''), html: '<span>' + (l.campus ? 'U' : l.items) + '</span>', iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -18] });
       var m = L.marker([l.lat, l.lng], { icon: icon, title: l.name, alt: l.name, keyboard: true }).addTo(map);
-      m.bindPopup('<div class="rg-pop"><strong>' + esc(l.name) + '</strong><span>' + esc(l.area) + ' · ' + esc(l.hours) + '</span><p>' + esc(l.desc) + '</p>' + (l.campus ? '<span>Proposed partnership (student project)</span>' : '<a href="browse.html?library=' + l.id + '">See the ' + l.items + ' items here &rarr;</a>') + '</div>');
+      m.bindPopup('<div class="rg-pop"><strong>' + esc(l.name) + '</strong><span>' + esc(l.area) + ' · ' + esc(l.hours) + '</span><p>' + esc(l.desc) + '</p>' + ('<a href="browse.html?library=' + l.id + '">See the ' + l.items + ' items here &rarr;</a>') + '</div>');
       markers[l.id] = m; bounds.push([l.lat, l.lng]);
     });
     map.fitBounds(bounds, { padding: [40, 40] });
