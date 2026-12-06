@@ -206,6 +206,12 @@
     if (s.plan !== 'none') { $('#member-note').hidden = false; $('#nonmember-note').hidden = true; }
 
     var dlg = $('#reserve-dialog');
+    function place() {
+      var v = $('#pickup-place') ? $('#pickup-place').value : 'lib';
+      if (v === 'lib') return { name: libById[it.library].name, campus: false };
+      var c = (D.campus || []).filter(function (x) { return x.id === v; })[0];
+      return { name: c.name, campus: true };
+    }
     $('#reserve-btn').addEventListener('click', function () {
       s = state();
       if (!date.value) { toast('Choose a pickup date'); return; }
@@ -213,15 +219,16 @@
       var refCode = load('rg-ref', null), offer = load('rg-offer', null);
       var ref = (refCode || offer) && !s.usedRefOffer;
       var canFree = !member && s.points >= 10;
-      var start = date.value, end = iso(addDays(new Date(start + 'T12:00:00'), it.maxDuration - 1));
+      var pl = place();
+      var start = pl.campus ? iso(addDays(new Date(date.value + 'T12:00:00'), 1)) : date.value, end = iso(addDays(new Date(start + 'T12:00:00'), it.maxDuration - 1));
       var html = '<div class="line"><span>' + esc(it.name) + '</span><span class="mono">€' + it.price + '</span></div>' +
-        '<div class="line"><span>Pick up</span><span>' + fmtDate(start) + ' · ' + esc(libById[it.library].name) + '</span></div>' +
+        '<div class="line"><span>Pick up</span><span>' + fmtDate(start) + ' · ' + esc(pl.name) + '</span></div>' +
         '<div class="line"><span>Return by</span><span>' + fmtDate(end) + '</span></div>';
       if (member) html += '<div class="line"><span>Membership</span><span class="mono">−€' + it.price + '</span></div>';
       else if (ref) html += '<div class="line"><span>' + (refCode ? 'Friend\'s invite' : 'Welcome offer') + ': first borrow free</span><span class="mono">−€' + it.price + '</span></div>';
       else if (canFree) html += '<label class="check"><input type="checkbox" id="use-free"> Use 10 loyalty points for a free borrow (you have ' + s.points + ')</label>';
       html += '<div class="line total"><span>Total</span><span class="mono" id="dlg-total">€' + ((member || ref) ? 0 : it.price) + '</span></div>';
-      if (!member) html += '<p class="xs muted mt-1">Members borrow this for €0. Membership from €3/month for students. <a class="link" href="' + ROOT + 'plans.html">See plans</a></p>';
+      if (!member) html += '<p class="xs muted mt-1">Members borrow this for €0. Membership from €3/month with the student discount. <a class="link" href="' + ROOT + 'plans.html">See plans</a></p>';
       $('#dlg-body').innerHTML = html;
       var uf = $('#use-free'); if (uf) uf.addEventListener('change', function () { $('#dlg-total').textContent = '€' + (uf.checked ? 0 : it.price); });
       dlg.showModal();
@@ -230,10 +237,10 @@
         var cost = free ? 0 : it.price;
         if (uf && uf.checked) s.points -= 10;
         if (ref) s.usedRefOffer = true;
-        s.rentals.unshift({ id: 'r' + Date.now(), itemId: id, start: start, end: end, status: 'active', cost: cost, reviewed: false });
+        s.rentals.unshift({ id: 'r' + Date.now(), itemId: id, start: start, end: end, status: 'active', cost: cost, reviewed: false, place: pl.name });
         setState(s); dlg.close();
         $('#reserved').hidden = false;
-        $('#reserved-text').textContent = 'Reserved! Pick up your ' + it.name + ' at ' + libById[it.library].name + ' on ' + fmtDate(start) + '. We\'ll remind you 2 days before your return date.';
+        $('#reserved-text').textContent = 'Reserved! Pick up your ' + it.name + ' at ' + pl.name + ' on ' + fmtDate(start) + '. We\'ll remind you 2 days before your return date.';
         $('#reserved').scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
     });
@@ -256,10 +263,10 @@
       var s = state();
       $all('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-who') === who ? 'true' : 'false'); });
       $('#member-amount').innerHTML = '€' + PLAN_PRICE[who] + '<small> /month</small>';
-      $('#member-who').textContent = who === 'student' ? 'Student price. Show your student card at your first pickup.' : 'Adult price. Students pay €3/month.';
+      $('#member-who').textContent = who === 'student' ? 'Student discount: for high school and university students. Show a valid student card at your first pickup.' : 'Standard price. In education? The student discount is €3/month.';
       var btn = $('#member-btn'), payg = $('#payg-btn');
       if (s.plan !== 'none') {
-        btn.textContent = s.plan === who ? 'Your current plan' : 'Switch to ' + who + ' membership';
+        btn.textContent = s.plan === who ? 'Your current plan' : 'Switch to the ' + (who === 'student' ? 'student discount' : 'standard price');
         btn.disabled = s.plan === who;
         payg.textContent = 'Switch to pay per borrow';
       } else {
@@ -283,7 +290,7 @@
     function render() {
       var s = state();
       $('#acct-name').textContent = s.name;
-      var planTxt = s.plan === 'none' ? 'Pay per borrow' : (s.plan === 'student' ? 'Student membership · €3/month' : 'Membership · €6/month');
+      var planTxt = s.plan === 'none' ? 'Pay per borrow' : (s.plan === 'student' ? 'Membership · student discount · €3/month' : 'Membership · standard price · €6/month');
       $('#acct-plan').textContent = planTxt;
       $('#cancel-member').hidden = s.plan === 'none';
       $('#points-card').hidden = s.plan !== 'none';
@@ -297,15 +304,15 @@
       var spent = month.reduce(function (a, r) { return a + r.cost; }, 0);
       var showNudge = s.plan === 'none' && month.length >= 2;
       $('#nudge').hidden = !showNudge;
-      if (showNudge) $('#nudge-text').textContent = 'You\'ve spent €' + spent + ' on ' + month.length + ' borrows this month. A student membership is €3/month for unlimited borrowing.';
+      if (showNudge) $('#nudge-text').textContent = 'You\'ve spent €' + spent + ' on ' + month.length + ' borrows this month. Membership is €6/month for unlimited borrowing, or €3/month with the student discount.';
       // rentals
       var list = $('#rentals');
       list.innerHTML = s.rentals.length ? s.rentals.map(function (r) {
         var it = byId[r.itemId]; if (!it) return '';
-        var act = r.status === 'active' ? '<button class="btn btn-secondary" data-return="' + r.id + '" style="min-height:40px">Mark returned</button>'
+        var act = r.status === 'active' ? '<div class="rental-actions"><button class="btn btn-ghost" data-extend="' + r.id + '" style="min-height:40px">+3 days · €1</button><button class="btn btn-secondary" data-return="' + r.id + '" style="min-height:40px">Mark returned</button></div>'
           : (!r.reviewed ? '<button class="btn btn-ghost" data-review="' + r.id + '" style="min-height:40px">Review</button>' : '<span class="status returned">Returned</span>');
         return '<div class="rental"><img src="' + img(it) + '" alt="' + esc(it.name) + '"><div><a class="link" style="color:var(--fg)" href="' + itemUrl(it) + '">' + esc(it.name) + '</a>' +
-          '<p class="xs muted">' + fmtDate(r.start) + ' → ' + fmtDate(r.end) + ' · ' + esc(libById[it.library].name) + ' · ' + (r.cost ? '€' + r.cost : 'Free') + '</p>' +
+          '<p class="xs muted">' + fmtDate(r.start) + ' → ' + fmtDate(r.end) + ' · ' + esc(r.place || libById[it.library].name) + ' · ' + (r.cost ? '€' + r.cost : 'Free') + '</p>' +
           (r.status === 'active' ? '<span class="status active">Borrowed</span>' : '') + '</div>' + act + '</div>';
       }).join('') : '<p class="muted">No borrows yet. <a class="link" href="' + ROOT + 'browse.html">Find something to borrow</a>.</p>';
       // impact
@@ -321,8 +328,13 @@
       $('#marketing').checked = !!s.marketing;
     }
     document.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-return],[data-review]'); if (!t) return;
+      var t = e.target.closest('[data-return],[data-review],[data-extend]'); if (!t) return;
       var s = state();
+      if (t.hasAttribute('data-extend')) {
+        var x = s.rentals.filter(function (y) { return y.id === t.getAttribute('data-extend'); })[0];
+        x.end = iso(addDays(new Date(x.end + 'T12:00:00'), 3)); x.cost += 1; x.extended = (x.extended || 0) + 1;
+        setState(s); render(); toast('Extended: return by ' + fmtDate(x.end) + ' (+€1)'); return;
+      }
       if (t.hasAttribute('data-return')) {
         var r = s.rentals.filter(function (x) { return x.id === t.getAttribute('data-return'); })[0];
         r.status = 'returned';
@@ -360,7 +372,7 @@
     var share = $('#share-ref');
     if (navigator.share) share.addEventListener('click', function () { navigator.share({ title: 'Rent Green', text: 'Borrow what you need from a library near you. We both get a free borrow:', url: $('#ref-link').value }).catch(function () {}); });
     else share.hidden = true;
-    $('#marketing').addEventListener('change', function (e) { var s = state(); s.marketing = e.target.checked; setState(s); toast(e.target.checked ? 'You\'ll get our monthly borrowing tips' : 'Marketing emails turned off'); });
+    $('#marketing').addEventListener('change', function (e) { var s = state(); s.marketing = e.target.checked; setState(s); toast(e.target.checked ? 'We\'ll email you only if you haven\'t borrowed in a while' : 'Emails turned off'); });
     $('#reset-demo').addEventListener('click', function () { setState(seed()); save('rg-ref', null); save('rg-offer', null); render(); toast('Demo account reset'); });
     render();
   }
@@ -370,10 +382,10 @@
     var libs = window.RG_LIBS || [];
     var mapEl = $('#map');
     if (!mapEl) return;
-    var g = (mapEl.getAttribute('data-gmap') || '').trim();
+    var g = (window.RG_GMAP || mapEl.getAttribute('data-gmap') || '').trim();
     var m1 = /src="([^"]+)"/.exec(g); if (m1) g = m1[1];
     if (/^https:\/\/www\.google\.[a-z.]+\/maps\//.test(g)) {
-      mapEl.innerHTML = '<iframe src="' + esc(g) + '" title="Google map of the 10 Rent Green libraries in Paris" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+      mapEl.innerHTML = '<iframe src="' + esc(g) + '" title="Google map of the Rent Green libraries and campus corners in Paris" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
       mapEl.classList.add('gmap');
       $('.map-note').textContent = 'Click a pin to see the library. Exact addresses are shared after you reserve.';
       return;
@@ -387,9 +399,9 @@
     var markers = {};
     var bounds = [];
     libs.forEach(function (l) {
-      var icon = L.divIcon({ className: 'rg-marker', html: '<span>' + l.items + '</span>', iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -18] });
+      var icon = L.divIcon({ className: 'rg-marker' + (l.campus ? ' campus' : ''), html: '<span>' + (l.campus ? 'U' : l.items) + '</span>', iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -18] });
       var m = L.marker([l.lat, l.lng], { icon: icon, title: l.name, alt: l.name, keyboard: true }).addTo(map);
-      m.bindPopup('<div class="rg-pop"><strong>' + esc(l.name) + '</strong><span>' + esc(l.area) + ' · ' + esc(l.hours) + '</span><p>' + esc(l.desc) + '</p><a href="browse.html?library=' + l.id + '">See the ' + l.items + ' items here &rarr;</a></div>');
+      m.bindPopup('<div class="rg-pop"><strong>' + esc(l.name) + '</strong><span>' + esc(l.area) + ' · ' + esc(l.hours) + '</span><p>' + esc(l.desc) + '</p>' + (l.campus ? '<span>Proposed partnership (student project)</span>' : '<a href="browse.html?library=' + l.id + '">See the ' + l.items + ' items here &rarr;</a>') + '</div>');
       markers[l.id] = m; bounds.push([l.lat, l.lng]);
     });
     map.fitBounds(bounds, { padding: [40, 40] });

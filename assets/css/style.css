@@ -378,3 +378,12 @@ a.hero-badge > .icon { color: var(--primary); margin-left: 4px; }
 #map.gmap { height: 520px; }
 #map.gmap iframe { width: 100%; height: 100%; border: 0; display: block; }
 @media (max-width: 760px) { #map.gmap { height: 420px; } }
+
+.rental-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 520px) { .rental-actions { justify-content: flex-start; } }
+
+/* v4: campus corners */
+.rg-marker.campus span { background: var(--star); }
+.campus-card { position: relative; border: 1px dashed hsl(38 80% 60%); }
+.proposed { align-self: flex-start; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: hsl(30 80% 30%); background: hsl(48 100% 92%); padding: 3px 8px; border-radius: 999px; }
+.field select, .field input { width: 100%; max-width: 100%; min-width: 0; text-overflow: ellipsis; }
