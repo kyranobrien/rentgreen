@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plans &amp; Pricing: Borrow from €2 or €3/Month | Rent Green</title>
-<meta name="description" content="Pay per borrow from €2, or get unlimited borrowing with a membership: €3/month for students, €6/month for adults. Cancel anytime, no commitment.">
+<meta name="description" content="Pay per borrow from €2, or get unlimited borrowing with a membership: €6/month, or €3/month with the student discount. Cancel anytime, no commitment.">
 <meta name="author" content="Rent Green">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Plans &amp; Pricing: Borrow from €2 or €3/Month | Rent Green">
-<meta property="og:description" content="Pay per borrow from €2, or get unlimited borrowing with a membership: €3/month for students, €6/month for adults. Cancel anytime, no commitment.">
+<meta property="og:description" content="Pay per borrow from €2, or get unlimited borrowing with a membership: €6/month, or €3/month with the student discount. Cancel anytime, no commitment.">
 <meta property="og:image" content="assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14803a">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I switch between plans?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, anytime from this page or your account. Membership starts right away."}}, {"@type": "Question", "name": "Do members still earn loyalty points?", "acceptedAnswer": {"@type": "Answer", "text": "No: members already borrow at \u20ac0. Points reward pay-per-borrow users: 10 borrows give you one free borrow."}}, {"@type": "Question", "name": "Is there a commitment?", "acceptedAnswer": {"@type": "Answer", "text": "No. The membership is billed monthly and you can cancel in one click."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who gets the student discount?", "acceptedAnswer": {"@type": "Answer", "text": "Anyone in education: high school students as well as university and higher-education students. Show a valid student card or school certificate at your first pickup."}}, {"@type": "Question", "name": "Can I keep an item longer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Keep any item 3 more days for \u20ac1, members included. Extend it from your account before the return date."}}, {"@type": "Question", "name": "Can I switch between plans?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, anytime from this page or your account. Membership starts right away."}}, {"@type": "Question", "name": "Do members still earn loyalty points?", "acceptedAnswer": {"@type": "Answer", "text": "No: members already borrow at \u20ac0. Points reward pay-per-borrow users: 10 borrows give you one free borrow."}}, {"@type": "Question", "name": "Is there a commitment?", "acceptedAnswer": {"@type": "Answer", "text": "No. The membership is billed monthly and you can cancel in one click."}}]}</script>
 </head>
 <body data-page="plans" data-root="" class="has-tabbar" >
 <a class="skip" href="#main">Skip to content</a>
@@ -30,21 +30,21 @@
 <div class="grid g2 mt-4">
  <div class="card plan"><h2 style="font-size:1.2rem">Pay per borrow</h2><p class="muted small">Free account. Best if you borrow once in a while.</p>
   <div class="amount">€2<small> to €10 per borrow</small></div>
-  <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Price set by item size (see table below)</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Each borrow covers the full period, 3 to 14 days</li>
+  <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Price set by item size (see table below)</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Each borrow covers the full period, 3 to 14 days</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Need it longer? +3 days for €1</li>
   <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 loyalty point per borrow</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>10 points = 1 free borrow</li></ul>
   <button class="btn btn-secondary btn-lg" id="payg-btn">Your current plan</button></div>
  <div class="card plan featured"><span class="badge">Best value</span><h2 style="font-size:1.2rem">Membership</h2><p class="muted small">Unlimited borrowing, billed monthly. Cancel anytime.</p>
-  <div class="seg" role="group" aria-label="Membership type"><button data-who="student" aria-pressed="true">Student</button><button data-who="adult" aria-pressed="false">Adult</button></div>
+  <div class="seg" role="group" aria-label="Membership type"><button data-who="adult" aria-pressed="false">Standard price</button><button data-who="student" aria-pressed="true">Student discount</button></div>
   <div class="amount" id="member-amount">€3<small> /month</small></div><p class="xs muted" id="member-who"></p>
   <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Borrow any item for €0, as often as you like</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>All 10 libraries, all 44 items</li>
-  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Return reminders by email and notification</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cancel in one click from your account</li></ul>
+  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Return reminders by app notification</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cancel in one click from your account</li></ul>
   <button class="btn btn-primary btn-lg" id="member-btn">Become a member</button><p class="xs muted center mt-1">Demo: no payment is taken.</p></div>
 </div>
 <div class="card card-pad mt-4"><h2 style="font-size:1.2rem">Pay-per-borrow prices</h2>
 <table style="width:100%;border-collapse:collapse;margin-top:12px" class="small">
 <thead><tr style="text-align:left;color:var(--muted-fg)"><th style="padding:8px 0">Tier</th><th>Price per borrow</th><th>Examples</th></tr></thead>
 <tbody><tr style="border-top:1px solid var(--border)"><td style="padding:10px 0"><strong>S</strong></td><td class="mono">€2</td><td>Kitchen scale, cake molds, adapter set</td></tr><tr style="border-top:1px solid var(--border)"><td style="padding:10px 0"><strong>M</strong></td><td class="mono">€4</td><td>Hand mixer, drill, board games</td></tr><tr style="border-top:1px solid var(--border)"><td style="padding:10px 0"><strong>L</strong></td><td class="mono">€6</td><td>Stand mixer, projector, step ladder</td></tr><tr style="border-top:1px solid var(--border)"><td style="padding:10px 0"><strong>XL</strong></td><td class="mono">€10</td><td>DSLR camera, kayak, camping tent</td></tr></tbody></table></div>
-<div class="mt-4"><h2 id="plans-faq">Questions about plans</h2><div class="faq mt-3"><details><summary>Can I switch between plans?</summary><p>Yes, anytime from this page or your account. Membership starts right away.</p></details><details><summary>Do members still earn loyalty points?</summary><p>No: members already borrow at €0. Points reward pay-per-borrow users: 10 borrows give you one free borrow.</p></details><details><summary>Is there a commitment?</summary><p>No. The membership is billed monthly and you can cancel in one click.</p></details></div></div>
+<div class="mt-4"><h2 id="plans-faq">Questions about plans</h2><div class="faq mt-3"><details><summary>Who gets the student discount?</summary><p>Anyone in education: high school students as well as university and higher-education students. Show a valid student card or school certificate at your first pickup.</p></details><details><summary>Can I keep an item longer?</summary><p>Yes. Keep any item 3 more days for €1, members included. Extend it from your account before the return date.</p></details><details><summary>Can I switch between plans?</summary><p>Yes, anytime from this page or your account. Membership starts right away.</p></details><details><summary>Do members still earn loyalty points?</summary><p>No: members already borrow at €0. Points reward pay-per-borrow users: 10 borrows give you one free borrow.</p></details><details><summary>Is there a commitment?</summary><p>No. The membership is billed monthly and you can cancel in one click.</p></details></div></div>
 </div></section>
 </main>
 <footer class="site-footer"><div class="container">
@@ -60,9 +60,9 @@
   <li><a href="diy-tools-rental-paris.html">DIY tool rental</a></li>
   <li><a href="browse.html?category=party">Party equipment</a></li>
   <li><a href="browse.html?category=study">Study &amp; creator gear</a></li></ul></div>
- <div><h3>Borrowing tips, once a month</h3>
-  <form class="news" novalidate><label class="sr-only" for="news-email">Email address</label><input id="news-email" type="email" placeholder="you@email.com" autocomplete="email"><button class="btn btn-primary" type="submit">Get tips</button></form>
-  <p class="xs mt-1" style="color:hsl(215 16% 65%)">One email a month. Unsubscribe in one click.</p></div>
+ <div><h3>Student association or campus library?</h3>
+  <p class="small">We run projects with eco-minded student associations and set up Rent Green corners in university libraries.</p>
+  <p class="small mt-2"><a href="mailto:partners@rentgreen.example">partners@rentgreen.example</a></p></div>
 </div>
 <div class="foot-bottom"><span>Rent Green is a fictional brand created for a university project (Inalco, 2026). Libraries, prices and reviews are illustrative.</span>
 <span><a href="privacy.html">Privacy</a> · <button class="linkbtn" id="cookie-settings" type="button">Cookie settings</button></span></div>

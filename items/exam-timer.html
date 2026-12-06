@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Exam Timer", "image": "https://YOUR-USERNAME.github.io/rent-green/assets/img/items/exam-timer.webp", "description": "Silent digital countdown timer with large LCD display. Multiple alarm modes, magnetic back, and stand. Perfect for timed exams and study sessions.", "brand": {"@type": "Brand", "name": "Rent Green"}, "offers": {"@type": "Offer", "price": "2", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Exam Timer", "image": "https://kyranobrien.github.io/rentgreen/assets/img/items/exam-timer.webp", "description": "Silent digital countdown timer with large LCD display. Multiple alarm modes, magnetic back, and stand. Perfect for timed exams and study sessions.", "brand": {"@type": "Brand", "name": "Rent Green"}, "offers": {"@type": "Offer", "price": "2", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}}</script>
 </head>
 <body data-page="item" data-root="../" class="has-tabbar" data-item-id="32">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,10 +37,12 @@
   <div class="card price-box">
    <div class="price" data-price-for="32" style="margin:0"><strong style="font-size:1.8rem">€2</strong><span>per borrow</span></div>
    <p class="small muted mt-1" id="nonmember-note">Borrow for up to 14 days. Members borrow it for €0.</p>
+   <p class="small muted mt-1">Need it longer? Keep it 3 more days for €1 from your account.</p>
    <p class="small mt-1" id="member-note" hidden>Included in your membership. Borrow for up to 14 days.</p>
    <div class="field"><label for="pickup">Pickup date</label><input type="date" id="pickup"></div>
    <p class="small muted mt-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Return by <strong id="return-date"></strong></p>
-   <div class="lib-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><div><strong>Latin Quarter</strong><br><span class="muted">Paris 5e · Mon–Sat 09:00–20:00 · address shared after reservation</span></div></div>
+   <div class="field"><label for="pickup-place">Pick up at</label><select id="pickup-place"><option value="lib">Rent Green Latin Quarter (Paris 5e)</option><option value="bulac">Campus corner · BULAC · Inalco (next day)</option><option value="paris-cite">Campus corner · Université Paris Cité · BU Grands Moulins (next day)</option></select></div>
+   <div class="lib-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><div><strong>Rent Green Latin Quarter</strong><br><span class="muted">Paris 5e · Mon–Sat 09:00–20:00 · address shared after reservation</span></div></div>
    <button class="btn btn-primary btn-lg btn-block mt-3" id="reserve-btn">Reserve this item</button>
    <div class="notice mt-2" id="reserved" hidden role="status"><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></strong> <span id="reserved-text"></span> <a class="link" href="../account.html">See my borrows</a></div>
   </div>
@@ -87,9 +89,9 @@
   <li><a href="../diy-tools-rental-paris.html">DIY tool rental</a></li>
   <li><a href="../browse.html?category=party">Party equipment</a></li>
   <li><a href="../browse.html?category=study">Study &amp; creator gear</a></li></ul></div>
- <div><h3>Borrowing tips, once a month</h3>
-  <form class="news" novalidate><label class="sr-only" for="news-email">Email address</label><input id="news-email" type="email" placeholder="you@email.com" autocomplete="email"><button class="btn btn-primary" type="submit">Get tips</button></form>
-  <p class="xs mt-1" style="color:hsl(215 16% 65%)">One email a month. Unsubscribe in one click.</p></div>
+ <div><h3>Student association or campus library?</h3>
+  <p class="small">We run projects with eco-minded student associations and set up Rent Green corners in university libraries.</p>
+  <p class="small mt-2"><a href="mailto:partners@rentgreen.example">partners@rentgreen.example</a></p></div>
 </div>
 <div class="foot-bottom"><span>Rent Green is a fictional brand created for a university project (Inalco, 2026). Libraries, prices and reviews are illustrative.</span>
 <span><a href="../privacy.html">Privacy</a> · <button class="linkbtn" id="cookie-settings" type="button">Cookie settings</button></span></div>
